@@ -25,6 +25,15 @@ typedef enum {
     ALGO_COUNT
 } MiningAlgorithm;
 
+// Alternative algorithm type enum for backward compatibility
+typedef enum {
+    SHA256 = 0,
+    SCRYPT = 1,
+    ETHASH = 2,
+    KAWPOW = 3,
+    RANDOMX = 4
+} AlgorithmType;
+
 // Mining states
 typedef enum {
     MINING_STOPPED = 0,
@@ -105,6 +114,30 @@ typedef void (*MiningStateCallback)(MiningState oldState, MiningState newState);
 typedef void (*ShareCallback)(const MiningShare& share);
 typedef void (*HashRateCallback)(float hashRate);
 typedef void (*ErrorCallback)(const char* error);
+
+// Forward declarations
+struct MiningConfig;
+
+// Base mining implementation class
+class MiningImplementation {
+public:
+    virtual ~MiningImplementation() = default;
+    
+    // Basic mining operations
+    virtual bool initialize() = 0;
+    virtual void shutdown() = 0;
+    virtual bool startMining(const MiningJob& job) = 0;
+    virtual void stopMining() = 0;
+    virtual bool isMining() const = 0;
+    
+    // Statistics and configuration
+    virtual MiningStats getStats() const = 0;
+    virtual void setConfig(const MiningConfig& config) = 0;
+    virtual bool processHash(const uint8_t* header, uint64_t nonce, uint8_t* hash) = 0;
+    virtual double getHashRate() const = 0;
+    virtual const char* getAlgorithmName() const = 0;
+    virtual AlgorithmType getAlgorithmType() const = 0;
+};
 
 // Abstract mining interface
 class MiningInterface {

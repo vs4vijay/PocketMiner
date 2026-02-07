@@ -229,25 +229,25 @@ void MiningManager::printStats() const {
 }
 
 // MiningFactory implementation
-std::unique_ptr<MiningInterface> MiningFactory::createMiner(Algorithm algorithm) {
+MiningInterface* MiningFactory::createMiner(MiningAlgorithm algorithm) {
     switch (algorithm) {
-        case Algorithm::SHA256:
-            return std::make_unique<SHA256Miner>();
-        case Algorithm::SCRYPT:
+        case ALGO_SHA256:
+            return new SHA256Miner();
+        case ALGO_SCRYPT:
             // Scrypt miner not implemented yet
             Serial.println("[MINING] Scrypt miner not implemented");
             return nullptr;
-        case Algorithm::X11:
-            // X11 miner not implemented yet
-            Serial.println("[MINING] X11 miner not implemented");
-            return nullptr;
-        case Algorithm::ETHASH:
+        case ALGO_ETHASH:
             // Ethash miner not implemented yet
             Serial.println("[MINING] Ethash miner not implemented");
             return nullptr;
-        case Algorithm::KAWPOW:
+        case ALGO_KAWPOW:
             // KawPoW miner not implemented yet
             Serial.println("[MINING] KawPoW miner not implemented");
+            return nullptr;
+        case ALGO_RANDOMX:
+            // RandomX miner not implemented yet
+            Serial.println("[MINING] RandomX miner not implemented");
             return nullptr;
         default:
             Serial.println("[MINING] Unknown algorithm");

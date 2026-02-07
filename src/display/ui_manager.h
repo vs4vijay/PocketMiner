@@ -265,7 +265,7 @@ private:
 };
 
 // Global UI manager instance
-extern UIManager g_uiManager;
+extern UIManager* g_uiManager;
 
 // Convenience macros
 #define SWITCH_TO_SCREEN(screen) g_uiManager.switchScreen(screen)

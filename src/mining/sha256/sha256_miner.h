@@ -1,14 +1,19 @@
 #pragma once
 
+#include <Arduino.h>
 #include <stdint.h>
 #include <vector>
 #include <string>
-#include "../mining_interface.h"
+#include <freertos/FreeRTOS.h>
+#include <freertos/task.h>
+#include <freertos/semphr.h>
+#include "../miner_interface.h"
+#include "../../core/config.h"
 
 /**
  * @brief SHA-256 mining implementation
  */
-class SHA256Miner : public MiningImplementation {
+class SHA256Miner : public MiningInterface {
 public:
     SHA256Miner();
     ~SHA256Miner() override;

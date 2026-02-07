@@ -11,13 +11,13 @@
 #include "devices/device_manager.h"
 
 // Mining system
-#include "mining/mining_interface.h"
+#include "mining/miner_interface.h"
 #include "mining/sha256/sha256_miner.h"
 #include "mining/stratum/stratum_client.h"
 
 // Display system
 #include "display/display_manager.h"
-#include "display/ui/ui_manager.h"
+#include "display/ui_manager.h"
 
 // Network system
 #include "network/wifi_manager.h"
@@ -87,11 +87,13 @@ bool initializeSystem() {
     }
     
     // Initialize UI manager
-    g_uiManager = new UIManager();
     if (g_displayManager->getDisplay()) {
-        if (!g_uiManager->begin()) {
+        g_uiManager = new UIManager(g_displayManager->getDisplay(), g_config, &g_miningManager);
+        if (!g_uiManager->initialize()) {
             Serial.println("Failed to initialize UI manager");
         }
+    } else {
+        g_uiManager = nullptr;
     }
     
     // Initialize stratum client

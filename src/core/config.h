@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
-#include <cstdint>
+#include <stdint.h>
 #include <cmath>
 
 namespace PocketMiner {
