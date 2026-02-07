@@ -448,3 +448,59 @@ void ConfigManager::clearStats() {
     
     Serial.println("[CONFIG] Statistics cleared");
 }
+
+PocketMiner::NetworkConfig ConfigManager::getNetworkConfig() const {
+    PocketMiner::NetworkConfig config;
+    config.wifiSSID = _config.ssid;
+    config.wifiPassword = _config.password;
+    config.poolHost = _config.pool.url;
+    config.poolPort = _config.pool.port;
+    config.walletAddress = _config.pool.wallet;
+    config.useDHCP = !_config.staticIP;
+    config.staticIP = IPAddress(_config.ipAddress);
+    config.gateway = IPAddress(_config.gateway);
+    config.subnet = IPAddress(_config.subnet);
+    config.dns1 = IPAddress(_config.dns1);
+    config.dns2 = IPAddress(_config.dns2);
+    return config;
+}
+
+PocketMiner::MiningConfig ConfigManager::getMiningConfig() const {
+    PocketMiner::MiningConfig config;
+    config.algorithm = getCryptoName();
+    config.miningIntensity = _config.mining.coreUsage;
+    config.autoDifficulty = true;
+    config.fixedDifficulty = (uint32_t)_config.mining.difficulty;
+    config.enableStats = _config.mining.enableStats;
+    config.workerThreads = 1;
+    return config;
+}
+
+PocketMiner::DisplayConfig ConfigManager::getDisplayConfig() const {
+    PocketMiner::DisplayConfig config;
+    config.enabled = true;
+    config.brightness = (uint8_t)(_config.display.brightness * 100.0 / 255.0);
+    config.rotation = _config.display.rotation;
+    config.invertColors = _config.display.invertColors;
+    config.screensaverTimeout = _config.display.screenTimeout * 60000; // Convert to ms
+    return config;
+}
+
+PocketMiner::PowerConfig ConfigManager::getPowerConfig() const {
+    PocketMiner::PowerConfig config;
+    config.enablePowerSaving = false;
+    config.cpuFreqMHz = 240;
+    config.enableWatchdog = true;
+    config.enableDeepSleep = true;
+    return config;
+}
+
+PocketMiner::DeviceConfig ConfigManager::getDeviceConfig() const {
+    PocketMiner::DeviceConfig config;
+    config.deviceType = "auto";
+    config.autoDetect = true;
+    config.enableTouch = true;
+    config.enableLEDs = true;
+    config.enableButtons = true;
+    return config;
+}

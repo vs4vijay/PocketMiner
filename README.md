@@ -1,21 +1,23 @@
 # PocketMiner
 
+** Under Development **
+
 <div align="center">
 
 ![PocketMiner Logo](https://via.placeholder.com/200x80/667eea/ffffff?text=PocketMiner)
 
 **Multi-Cryptocurrency ESP32 Miner with Device Abstraction**
 
-[![Build Status](https://github.com/yourusername/PocketMiner/workflows/Build%20Matrix/badge.svg)](https://github.com/yourusername/PocketMiner/actions)
+[![Build Status](https://github.com/vs4vijay/PocketMiner/workflows/Build%20Matrix/badge.svg)](https://github.com/vs4vijay/PocketMiner/actions)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://opensource.org/licenses/GPL-3.0)
 [![Platform](https://img.shields.io/badge/Platform-ESP32-blue.svg)](https://www.espressif.com/en/products/socs/esp32/overview)
 [![Language](https://img.shields.io/badge/Language-C++-orange.svg)](https://isocpp.org/)
 
 *Learning Bitcoin mining on ESP32 devices - Educational & Fun Project*
 
-[Web Flasher](https://yourusername.github.io/PocketMiner/web_flasher/) • 
-[Documentation](https://yourusername.github.io/PocketMiner/docs/) • 
-[Discussions](https://github.com/yourusername/PocketMiner/discussions)
+[Web Flasher](https://vs4vijay.github.io/PocketMiner/web_flasher/) • 
+[Documentation](https://vs4vijay.github.io/PocketMiner/docs/) • 
+[Discussions](https://github.com/vs4vijay/PocketMiner/discussions)
 
 </div>
 
@@ -81,7 +83,7 @@
 
 ### 📋 **Option 1: Web Flasher (Recommended)**
 
-1. **Open Web Flasher**: [pocketminer.webflasher.dev](https://yourusername.github.io/PocketMiner/web_flasher/)
+1. **Open Web Flasher**: [pocketminer.webflasher.dev](https://vs4vijay.github.io/PocketMiner/web_flasher/)
 2. **Select Your Device** from the dropdown menu
 3. **Drop Firmware File** or click browse to select `.bin` file
 4. **Click "Flash Device"** and follow the prompts
@@ -92,7 +94,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/PocketMiner.git
+git clone https://github.com/vs4vijay/PocketMiner.git
 cd PocketMiner
 
 # Install PlatformIO
@@ -236,7 +238,7 @@ We welcome contributions! PocketMiner is a learning project and community effort
 ### 📝 **Development Setup**
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/PocketMiner.git
+git clone https://github.com/vs4vijay/PocketMiner.git
 cd PocketMiner
 
 # Install development dependencies
@@ -308,8 +310,8 @@ This project is licensed under the **GPL v3 License** - see the [LICENSE](LICENS
 
 ### 🆘 **Getting Help**
 1. **Documentation**: Check [docs/troubleshooting.md](docs/troubleshooting.md)
-2. **Issues**: Search [GitHub Issues](https://github.com/yourusername/PocketMiner/issues)
-3. **Discussions**: Join [GitHub Discussions](https://github.com/yourusername/PocketMiner/discussions)
+2. **Issues**: Search [GitHub Issues](https://github.com/vs4vijay/PocketMiner/issues)
+3. **Discussions**: Join [GitHub Discussions](https://github.com/vs4vijay/PocketMiner/discussions)
 4. **Community**: Ask for help in related forums
 
 ## 🙏 Acknowledgments
@@ -329,9 +331,9 @@ This project is licensed under the **GPL v3 License** - see the [LICENSE](LICENS
 ## 📞 Contact & Support
 
 ### 💬 **Community**
-- **GitHub Discussions**: [Ask questions](https://github.com/yourusername/PocketMiner/discussions)
-- **Issues**: [Report bugs](https://github.com/yourusername/PocketMiner/issues)
-- **Pull Requests**: [Contribute code](https://github.com/yourusername/PocketMiner/pulls)
+- **GitHub Discussions**: [Ask questions](https://github.com/vs4vijay/PocketMiner/discussions)
+- **Issues**: [Report bugs](https://github.com/vs4vijay/PocketMiner/issues)
+- **Pull Requests**: [Contribute code](https://github.com/vs4vijay/PocketMiner/pulls)
 
 ### 📧 **Direct Contact**
 - **Issues**: Use GitHub for public issues and questions
@@ -346,8 +348,8 @@ This project is licensed under the **GPL v3 License** - see the [LICENSE](LICENS
 
 *Built with ❤️ by the PocketMiner community*
 
-[⭐ Star this repo](https://github.com/yourusername/PocketMiner) • 
-[🍴 Fork this repo](https://github.com/yourusername/PocketMiner/fork) •
-[📖 Read the docs](https://yourusername.github.io/PocketMiner/docs/)
+[⭐ Star this repo](https://github.com/vs4vijay/PocketMiner) • 
+[🍴 Fork this repo](https://github.com/vs4vijay/PocketMiner/fork) •
+[📖 Read the docs](https://vs4vijay.github.io/PocketMiner/docs/)
 
 </div>

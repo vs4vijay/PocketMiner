@@ -19,6 +19,20 @@
 #include <esp_task_wdt.h>
 #include <vector>
 
+// Basic type definitions for compatibility
+#ifndef uint8_t
+#define uint8_t unsigned char
+#endif
+#ifndef uint16_t
+#define uint16_t unsigned short
+#endif
+#ifndef uint32_t
+#define uint32_t unsigned int
+#endif
+#ifndef uint64_t
+#define uint64_t unsigned long long
+#endif
+
 // Task priorities (FreeRTOS: 0=lowest, 24=highest)
 #define TASK_PRIORITY_IDLE       0
 #define TASK_PRIORITY_LOW        1
@@ -178,7 +192,7 @@ private:
 };
 
 // Global task manager instance
-extern TaskManager g_taskManager;
+extern TaskManager* g_taskManager;
 
 // Convenience macros for task creation
 #define CREATE_MINING_TASK(name, func, core) \

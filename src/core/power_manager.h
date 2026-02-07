@@ -216,7 +216,7 @@ private:
 };
 
 // Global power manager instance
-extern PowerManager g_powerManager;
+extern PowerManager* g_powerManager;
 
 // Convenience macros
 #define SET_POWER_MODE(mode) g_powerManager.setPowerMode(mode)

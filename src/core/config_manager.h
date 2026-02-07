@@ -16,6 +16,21 @@
 #include <Arduino.h>
 #include <Preferences.h>
 #include <ArduinoJson.h>
+#include "../core/config.h"
+
+// Basic type definitions for compatibility
+#ifndef uint8_t
+#define uint8_t unsigned char
+#endif
+#ifndef uint16_t
+#define uint16_t unsigned short
+#endif
+#ifndef uint32_t
+#define uint32_t unsigned int
+#endif
+#ifndef uint64_t
+#define uint64_t unsigned long long
+#endif
 
 // Configuration limits
 #define MAX_SSID_LENGTH 63
@@ -25,13 +40,12 @@
 #define MAX_POOL_PASSWORD_LENGTH 80
 #define MAX_WORKER_NAME_LENGTH 32
 
-// Cryptocurrency support (extensible)
-typedef enum {
-    CRYPTO_BITCOIN = 0,
-    CRYPTO_LITECOIN = 1,
-    CRYPTO_MONERO = 2,
-    CRYPTO_COUNT  // Number of supported cryptocurrencies
-} Cryptocurrency;
+// Use Algorithm enum from config.h instead
+using Cryptocurrency = PocketMiner::Algorithm;
+#define CRYPTO_BITCOIN PocketMiner::Algorithm::SHA256
+#define CRYPTO_LITECOIN PocketMiner::Algorithm::SCRYPT  
+#define CRYPTO_MONERO PocketMiner::Algorithm::X11
+#define CRYPTO_COUNT 4
 
 const char* CRYPTO_NAMES[] = {
     "Bitcoin",
@@ -147,6 +161,13 @@ public:
     // Accessors
     const PocketMinerConfig* getConfig() const { return &_config; }
     PocketMinerConfig* getConfig() { return &_config; }
+    
+    // New config structures for main.cpp compatibility
+    PocketMiner::NetworkConfig getNetworkConfig() const;
+    PocketMiner::MiningConfig getMiningConfig() const;
+    PocketMiner::DisplayConfig getDisplayConfig() const;
+    PocketMiner::PowerConfig getPowerConfig() const;
+    PocketMiner::DeviceConfig getDeviceConfig() const;
     
     // Convenience methods
     const char* getSSID() const { return _config.ssid; }
